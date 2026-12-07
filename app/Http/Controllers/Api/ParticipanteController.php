@@ -47,9 +47,9 @@ class ParticipanteController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        if ($request->method() !== 'POST') {
+        if (! in_array($request->method(), ['POST', 'PUT', 'PATCH'], true)) {
             return response()->json([
-                'mensaje' => 'Metodo no permitido. Utilice POST',
+                'mensaje' => 'Metodo no permitido. Utilice PUT o PATCH',
             ], 405);
         }
 
@@ -115,15 +115,17 @@ class ParticipanteController extends Controller
     /**
      * POST /api/participantes/actualizar  ->  actualizar.php
      */
-    public function update(Request $request): JsonResponse
+    public function update(Request $request, ?int $id = null): JsonResponse
     {
-        if ($request->method() !== 'POST') {
+        if (! in_array($request->method(), ['POST', 'PUT', 'PATCH'], true)) {
             return response()->json([
-                'mensaje' => 'Metodo no permitido. Utilice POST',
+                'mensaje' => 'Metodo no permitido. Utilice PUT o PATCH',
             ], 405);
         }
 
         $datos = json_decode($request->getContent(), true);
+        if (! is_array($datos)) { $datos = []; }
+        if ($id !== null) { $datos['id'] = $id; }
 
         if (
             !is_array($datos) ||
@@ -190,15 +192,15 @@ class ParticipanteController extends Controller
     /**
      * GET /api/participantes/eliminar?id=  ->  eliminar.php
      */
-    public function destroy(Request $request): JsonResponse
+    public function destroy(Request $request, ?int $id = null): JsonResponse
     {
-        if ($request->method() !== 'GET') {
+        if (! in_array($request->method(), ['GET', 'DELETE'], true)) {
             return response()->json([
-                'mensaje' => 'Metodo no premitido. Utilice GET',
+                'mensaje' => 'Metodo no permitido. Utilice DELETE',
             ], 405);
         }
 
-        $id = $request->query('id');
+        $id = $id ?? $request->query('id');
 
         if ($id === null || !is_numeric($id)) {
             return response()->json([

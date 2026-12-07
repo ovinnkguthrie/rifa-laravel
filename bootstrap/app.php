@@ -4,29 +4,21 @@ use App\Http\Middleware\EnsureAuthenticated;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
-        then: function () {
-            // La API original usa sesiones PHP (session_start), por lo que se
-            // agrupa bajo el middleware "web" para conservar el mismo comportamiento.
-            Route::middleware('web')
-                ->prefix('api')
-                ->group(base_path('routes/api.php'));
-        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'autenticado' => EnsureAuthenticated::class,
-        ]);
-
-        // La API original no valida CSRF.
-        $middleware->validateCsrfTokens(except: ['api/*']);
+        $middleware->alias(['autenticado' => EnsureAuthenticated::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (AuthenticationException $exception, Request $request) {
+            if ($request->is('api/*')) return response()->json(['mensaje' => 'Token ausente o inválido.'], 401);
+        });
     })->create();

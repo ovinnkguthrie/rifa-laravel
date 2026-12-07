@@ -5,19 +5,20 @@ use App\Http\Controllers\Api\ParticipanteController;
 use App\Http\Controllers\Api\PremioController;
 use Illuminate\Support\Facades\Route;
 
-// login.php / logout.php
-Route::any('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
-Route::any('/logout', [AuthController::class, 'logout']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
-Route::middleware('autenticado')->group(function () {
-    // participantes.php
-    Route::any('/participantes', [ParticipanteController::class, 'index']);
-    // registrar.php
-    Route::any('/registrar', [ParticipanteController::class, 'store']);
-    // actualizar.php
-    Route::any('/actualizar', [ParticipanteController::class, 'update']);
-    // eliminar.php
-    Route::any('/eliminar', [ParticipanteController::class, 'destroy']);
-    // premios.php
-    Route::any('/premios', [PremioController::class, 'index']);
+Route::middleware('auth:api')->group(function () {
+    Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/participantes', [ParticipanteController::class, 'index']);
+    Route::post('/participantes', [ParticipanteController::class, 'store']);
+    Route::put('/participantes/{id}', [ParticipanteController::class, 'update']);
+    Route::delete('/participantes/{id}', [ParticipanteController::class, 'destroy']);
+    Route::get('/premios', [PremioController::class, 'index']);
+
+    // Compatibilidad con las URL originales mientras los clientes se actualizan.
+    Route::post('/registrar', [ParticipanteController::class, 'store']);
+    Route::post('/actualizar', [ParticipanteController::class, 'update']);
+    Route::get('/eliminar', [ParticipanteController::class, 'destroy']);
 });

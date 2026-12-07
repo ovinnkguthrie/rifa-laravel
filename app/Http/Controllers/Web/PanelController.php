@@ -3,18 +3,13 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-/**
- * Equivale a Parte_Sistema/panel.php
- */
 class PanelController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        return view('panel', [
-            'usuario' => $request->session()->get('usuario'),
-        ]);
+        return view('panel', ['usuario' => Auth::user()?->name]);
     }
 }
