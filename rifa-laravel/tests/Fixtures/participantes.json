@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "nombre": "Ana",
+        "apellido": "Perez",
+        "numero_rifa": "82"
+    },
+    {
+        "id": 2,
+        "nombre": "Carla",
+        "apellido": "Soto",
+        "numero_rifa": 15
+    },
+    {
+        "id": 3,
+        "nombre": "Mario",
+        "apellido": "Ruiz",
+        "numero_rifa": 20
+    },
+    {
+        "id": 5,
+        "nombre": "Sofia",
+        "apellido": "Torres",
+        "numero_rifa": 30
+    }
+]
