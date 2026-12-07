@@ -49,3 +49,7 @@ Do not commit .env, production credentials, or real participant data. The sample
 La web inicia sesión con el guard de sesión `web` de Laravel (`Auth::attempt`) y protege sus páginas con `auth:web`. La API es independiente de esa sesión: `POST /api/login` devuelve un JWT firmado; el cliente debe enviar `Authorization: Bearer <token>` en las rutas protegidas. El token expira según `JWT_TTL` (minutos). `POST /api/logout` informa que el cliente debe eliminar el token; al ser stateless, el servidor no conserva una lista de revocación.
 
 Configura `JWT_SECRET` con un secreto aleatorio de al menos 32 caracteres en cada entorno, `JWT_ISSUER` con el URL de la aplicación, y define `RIFA_USERNAME` / `RIFA_PASSWORD` fuera del repositorio. Genera un secreto, por ejemplo, con `php -r "echo bin2hex(random_bytes(32));"`. Los endpoints REST para participantes son `GET/POST /api/participantes`, `PUT/DELETE /api/participantes/{id}`; `/api/registrar`, `/api/actualizar` y `/api/eliminar?id=...` siguen disponibles temporalmente por compatibilidad.
+
+## Guia tecnica para el Certamen 2
+
+Consulta [docs/GUIA_TECNICA_CERTAMEN_2.md](docs/GUIA_TECNICA_CERTAMEN_2.md) para estudiar paso a paso la arquitectura y la migracion.
