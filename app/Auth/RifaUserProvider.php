@@ -41,6 +41,12 @@ class RifaUserProvider implements UserProvider
 
     private function makeUser(string $username): GenericUser
     {
-        return new GenericUser(['id' => $username, 'usuario' => $username, 'name' => $username, 'roles' => ['administrador']]);
+        return new GenericUser([
+            'id' => $username,
+            'usuario' => $username,
+            'name' => $username,
+            'password' => (string) config('rifa.password', ''),
+            'roles' => ['administrador'],
+        ]);
     }
 }
